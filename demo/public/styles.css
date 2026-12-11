@@ -1,0 +1,25 @@
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: #172b4d; background: #f4f5f7; }
+header { background: #0052cc; color: #fff; padding: 24px 32px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 28px; }
+header p { margin: 6px 0 0; opacity: .9; }
+.score-card { background: #fff; color: #172b4d; border-radius: 12px; padding: 12px 24px; text-align: center; min-width: 180px; }
+.score { font-size: 44px; font-weight: 800; line-height: 1; }
+.verdict { font-weight: 700; margin-top: 4px; }
+.release { font-size: 13px; color: #5e6c84; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+section { background: #fff; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+h2 { margin-top: 0; font-size: 19px; }
+.hint { color: #5e6c84; font-size: 13px; font-weight: 400; }
+.bar-row { display: grid; grid-template-columns: 150px 1fr 60px; gap: 12px; align-items: center; margin: 8px 0; }
+.bar { background: #dfe1e6; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar > div { background: #0052cc; height: 100%; }
+.bar.low > div { background: #de350b; }
+.bar.mid > div { background: #ff8b00; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dfe1e6; vertical-align: top; }
+select, button { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid #dfe1e6; background: #fff; cursor: pointer; }
+button { background: #0052cc; color: #fff; border: none; padding: 8px 14px; }
+.flag { display: inline-block; background: #ffebe6; color: #bf2600; border-radius: 4px; padding: 1px 6px; margin: 1px 2px; font-size: 12px; }
+.flag.ok { background: #e6fcff; color: #006b75; }
+code { background: #f4f5f7; padding: 1px 5px; border-radius: 4px; }
+footer { max-width: 960px; margin: 0 auto 32px; padding: 0 16px; color: #5e6c84; font-size: 13px; }

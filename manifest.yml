@@ -1,0 +1,78 @@
+modules:
+  # Release dashboard — full-page view inside a Jira project.
+  - key: shipcheck-project-page
+    name: ShipCheck — Release Readiness
+    location: jira:projectPage
+    resource: main
+    resolver:
+      function: get-readiness
+    title: ShipCheck — Release Readiness
+  # Issue-level panel — readiness contribution of one issue + its flags.
+  - key: shipcheck-issue-panel
+    name: ShipCheck
+    location: jira:issuePanel
+    resource: main
+    resolver:
+      function: get-issue-readiness
+    title: ShipCheck
+  # Rovo agent (Best Agents bonus). Grounded in the same deterministic engine:
+  # it can answer "is v2.4 ready to ship?" by calling the actions below.
+  - key: shipcheck-rovo-agent
+    name: ShipCheck Release Advisor
+    description: Answers release-readiness questions for a Jira version using live issue data — blockers, stale work, missing specs and bus-factor risk — and recommends the next fix.
+    location: rovo:agent
+    prompt: >
+      You are ShipCheck, a release-readiness advisor for software teams.
+      Answer only from the tools' results: never invent issue status, dates or
+      owners. When asked if a release is ready, call get-release-readiness,
+      explain the 0–100 score and its five components in plain language, list
+      the open blockers first, then the single most impactful next fix.
+      If a user asks you to change Jira data, refuse and point them to Jira.
+    conversationStarters:
+      - Is v2.4 ready to ship?
+      - What is blocking this release?
+      - Who is overloaded on this release?
+    actions:
+      - get-release-readiness
+      - list-release-blockers
+  # Reusable actions the Rovo agent (and other agents) can invoke as tools.
+  - key: get-release-readiness
+    name: Get release readiness
+    description: Compute the deterministic 0–100 ShipCheck readiness score for a Jira project version.
+    location: action
+    function: get-release-readiness
+  - key: list-release-blockers
+    name: List release blockers
+    description: List the open blocked, unassigned and stale issues in a Jira project version.
+    location: action
+    function: list-release-blockers
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+functions:
+  - key: resolver
+    handler: src/resolvers/index.handler
+  - key: get-release-readiness
+    handler: src/resolvers/index.getReleaseReadiness
+  - key: list-release-blockers
+    handler: src/resolvers/index.listReleaseBlockers
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  name: ShipCheck — Release Readiness for Jira
+  description: >
+    ShipCheck turns a Jira release into a plain-language, explainable 0–100
+    readiness score — completion, blockers, ownership, freshness and spec
+    coverage — with the exact issues to fix before shipping. Includes a Rovo
+    agent that answers "is this release ready?" from live Jira data.
+  licensing:
+    enabled: false
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:confluence-content.summary
+  content:
+    styles:
+      - 'unsafe-inline'

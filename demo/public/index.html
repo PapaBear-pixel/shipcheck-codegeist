@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipCheck — Release Readiness for Jira (Codegeist 2026 demo)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🧭 ShipCheck</h1>
+    <p>Release readiness for Jira — Codegeist 2026 · Apps for Software Teams · Solo entry by PapaBear-pixel</p>
+  </div>
+  <div class="score-card">
+    <div class="score" id="score">–</div>
+    <div class="verdict" id="verdict">Loading…</div>
+    <div class="release" id="releaseName"></div>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Why this score? <span class="hint">Five checks, 100 points — every point is traceable to a real issue.</span></h2>
+    <div id="breakdown"></div>
+  </section>
+  <section>
+    <h2>What to fix first</h2>
+    <ol id="recommendations"></ol>
+    <p class="hint" id="busFactor"></p>
+  </section>
+  <section>
+    <h2>Issues in this release <span class="hint">— try it: mark an issue Done, assign it, or link a spec, and watch the score move.</span></h2>
+    <table>
+      <thead><tr><th>Issue</th><th>Summary</th><th>Status</th><th>Assignee</th><th>Spec</th><th>Flags</th></tr></thead>
+      <tbody id="issues"></tbody>
+    </table>
+    <p><button id="resetBtn">Reset sample data</button>
+    <span class="hint">Same engine as the Forge app (<code>src/lib/readiness.js</code>). API: <code>GET /api/readiness</code> · <code>POST /api/readiness</code></span></p>
+  </section>
+  <section>
+    <h2>Teamwork Graph view</h2>
+    <p class="hint">Issues → people → spec docs. The Forge app builds this from the Teamwork Graph / Jira + Confluence data; here it is built from the same sample release.</p>
+    <ul id="graph"></ul>
+  </section>
+</main>
+<footer>
+  <p>ShipCheck is a Forge app: Jira project page + issue panel + a Rovo agent that answers “is this release ready?” from live Jira data. No paid LLM, no external server — the score is deterministic. See <code>README.md</code> for Forge deploy steps.</p>
+</footer>
+<script src="readiness.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
