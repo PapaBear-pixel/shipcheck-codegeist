@@ -4,7 +4,7 @@ Deadline: **22 Dec 2026, 21:00 WAT** (12:00 PT) · Page: https://codegeist2026.d
 Category: **Apps for Software Teams** · Bonuses targeted: **Best Agents (Rovo)**,
 **Teamwork Graph integration** (graph consumption; see gap note below).
 
-## Done ✅
+## Done ✅ (updated 11 Dec 2026)
 
 - [x] Forge app built: `manifest.yml` (project page, issue panel, Rovo agent,
       2 reusable actions), resolver (`src/resolvers/index.js`), UI Kit 2 panel
@@ -15,6 +15,13 @@ Category: **Apps for Software Teams** · Bonuses targeted: **Best Agents (Rovo)*
       (edit issues, score recomputes live) + JSON API (`GET/POST /api/readiness`)
 - [x] README with setup/run/deploy instructions; architecture doc (`docs/ARCHITECTURE.md`)
 - [x] Original work, MIT licence, no paid services, no external LLM, no secrets in repo
+- [x] **Public GitHub repo:** https://github.com/PapaBear-pixel/shipcheck-codegeist
+      — fresh-clone verified 11 Dec: `npm test` 7/7 pass, demo serves 60/100 "Not ready"
+- [x] **Demo video (1 min 19 s, under the 5-min limit):**
+      `video/shipcheck-demo.mp4` — real screen recording of the running demo
+      (60/100 → fixed live to 70/100), title/end cards, no music, no voiceover.
+      Shot list: `video/SCRIPT.md`. **NOT yet uploaded to YouTube** — Peter
+      has no personal channel; upload needs his own verification.
 
 ## Still needs Peter ⏳
 
